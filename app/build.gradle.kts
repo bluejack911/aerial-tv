@@ -38,12 +38,20 @@ android {
     // standard: a normal HOME app. guard: no HOME intent filter at all, for China-market firmwares
     // (some TCL / Hisense builds) that refuse to install any package declaring CATEGORY_HOME. The guard
     // build takes over Home through its accessibility service instead.
-    flavorDimensions += "home"
+    flavorDimensions += listOf("home", "vehicle")
     productFlavors {
         create("standard") { dimension = "home" }
         create("guard") {
             dimension = "home"
             versionNameSuffix = "-guard"
+        }
+        // A separate, non-root SWX157 build. It remains a normal Android HOME app;
+        // selecting it as the default launcher is a user/system action, not a root operation.
+        create("swx157") {
+            dimension = "vehicle"
+            applicationId = "com.swx157.aerial"
+            versionNameSuffix = "-swx157"
+            buildConfigField("boolean", "SWX157_CAR", "true")
         }
     }
 
