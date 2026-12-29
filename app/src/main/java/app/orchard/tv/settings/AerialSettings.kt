@@ -8,6 +8,7 @@ import androidx.compose.runtime.setValue
 import androidx.core.content.edit
 import android.os.SystemClock
 import android.provider.Settings
+import app.orchard.tv.BuildConfig
 import app.orchard.tv.apps.IconLibrary
 import app.orchard.tv.guard.GuardSetup
 import app.orchard.tv.system.DeviceClass
@@ -233,7 +234,7 @@ object AerialSettings {
     private const val DEFAULT_SCREENSAVER_MINUTES = 5
 
     val HOME_COLUMNS = 4..6
-    private const val DEFAULT_HOME_COLUMNS = 5
+    // A 1920×720 SWX157 panel has room for six compact 16:9 app tiles in its home shelf.\n    // Keep the upstream five-column default for every non-car build.\n    private const val DEFAULT_HOME_COLUMNS = if (BuildConfig.SWX157_CAR) 6 else 5
 
     fun init(context: Context) {
         if (started) return
