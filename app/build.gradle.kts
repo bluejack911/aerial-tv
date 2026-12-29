@@ -25,6 +25,7 @@ android {
         // see system/DiagLog.kt.
         val diag = project.hasProperty("diag")
         buildConfigField("boolean", "DIAG", diag.toString())
+        buildConfigField("boolean", "SWX157_CAR", "false")
         if (diag) versionNameSuffix = "-diag"
     }
 
