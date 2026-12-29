@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Aerial Car</string>
+    <string name="guard_name">Aerial Car Home Guard</string>
+    <string name="guard_description">Keeps Aerial Car in front when the vehicle firmware allows the Home Guard service. Does not require root.</string>
+</resources>
